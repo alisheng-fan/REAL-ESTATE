@@ -86,9 +86,15 @@ CREATE SEQUENCE system.sys_role_id_seq;
 CREATE SEQUENCE system.sys_user_role_id_seq;
 CREATE SEQUENCE system.sys_role_menu_id_seq;
 
+-- 初始化序列值以匹配INSERT中的显式ID
+SELECT setval('system.sys_user_id_seq', 1);
+SELECT setval('system.sys_role_id_seq', 1);
+SELECT setval('system.sys_menu_id_seq', 5);
+SELECT setval('system.sys_dept_id_seq', 1);
+
 -- 初始化超级管理员用户 (密码: admin123，用BCrypt加密)
 INSERT INTO system.sys_user (id, username, password, nickname, status) VALUES
-(1, 'admin', '$2a$10$N.zmdr9k7uOCQb376NoUnuTJ8iAt6Z5EHsM8lE9lBOsl7iAt6Z5EH', '系统管理员', 1);
+(1, 'admin', '$2a$10$XM.zmdr9k7uOCQb376NoUnuTJ8iAt6Z5EHsM8lE9lBOsl7iAt6Z5EH', '系统管理员', 1);
 
 -- 初始化基础角色
 INSERT INTO system.sys_role (id, name, code, remark, status) VALUES
