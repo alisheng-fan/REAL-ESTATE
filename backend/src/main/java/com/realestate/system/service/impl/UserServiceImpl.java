@@ -37,6 +37,7 @@ public class UserServiceImpl implements IUserService {
             throw new RuntimeException("账号已被禁用");
         }
         return jwtService.generateAccessToken(user.getId(), user.getUsername());
+        // TODO: In production, also generate and return a refresh token for session renewal
     }
 
     @Override
@@ -78,6 +79,7 @@ public class UserServiceImpl implements IUserService {
         SysUser user = new SysUser();
         user.setUsername(dto.getUsername());
         user.setPassword(passwordEncoder.encode("123456"));
+        // TODO: Replace hardcoded default password with secure password generation mechanism
         user.setNickname(dto.getNickname());
         user.setEmail(dto.getEmail());
         user.setPhone(dto.getPhone());
@@ -106,6 +108,7 @@ public class UserServiceImpl implements IUserService {
         SysUser user = userMapper.selectById(id);
         if (user == null) throw new RuntimeException("用户不存在");
         user.setPassword(passwordEncoder.encode("123456"));
+        // TODO: Replace hardcoded default password with secure password generation mechanism
         userMapper.updateById(user);
     }
 

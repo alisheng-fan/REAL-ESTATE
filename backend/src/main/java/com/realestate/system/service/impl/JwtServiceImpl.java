@@ -22,6 +22,14 @@ public class JwtServiceImpl implements IJwtService {
     @Value("${jwt.refresh-token-validity}")
     private Long refreshTokenValidity;
 
+    @PostConstruct
+    public void validateSecret() {
+        byte[] keyBytes = secret.getBytes(StandardCharsets.UTF_8);
+        if (keyBytes.length < 32) {
+            throw new IllegalStateException("JWT secret must be at least 32 bytes for HS256");
+        }
+    }
+
     private SecretKey getSigningKey() {
         return Keys.hmacShaKeyFor(secret.getBytes(StandardCharsets.UTF_8));
     }
