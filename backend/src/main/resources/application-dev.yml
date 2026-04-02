@@ -15,8 +15,3 @@ jwt:
   secret: dev-secret-key-change-in-production
   access-token-validity: 7200
   refresh-token-validity: 604800
-
-logging:
-  level:
-    com.realestate: debug
-    org.springframework.security: debug
