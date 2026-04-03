@@ -1,13 +1,20 @@
 export default [
   {
     path: '/realestate',
-    component: () => import('@/views/layout/Layout.vue'),
+    component: () => import('@/views/realestate/layout/Layout.vue'),
+    meta: { requiresAuth: true },
     children: [
       {
         path: 'cert/apply',
         name: 'CertApply',
         component: () => import('@/views/realestate/cert/apply/index.vue'),
         meta: { title: '资质申请' }
+      },
+      {
+        path: 'cert/apply/detail',
+        name: 'CertApplyDetail',
+        component: () => import('@/views/realestate/cert/apply/detail.vue'),
+        meta: { title: '资质申请详情' }
       },
       {
         path: 'cert/record',
