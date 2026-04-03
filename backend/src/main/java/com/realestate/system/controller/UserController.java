@@ -1,6 +1,7 @@
 package com.realestate.system.controller;
 
 import com.realestate.common.GlobalResult;
+import jakarta.validation.Valid;
 import com.realestate.system.domain.dto.UserDTO;
 import com.realestate.system.domain.vo.UserVO;
 import com.realestate.system.service.IUserService;
@@ -16,7 +17,7 @@ public class UserController {
     private final IUserService userService;
 
     @GetMapping("/list")
-    public GlobalResult<List<UserVO>> listUsers(UserDTO dto) {
+    public GlobalResult<List<UserVO>> listUsers(@ModelAttribute UserDTO dto) {
         return GlobalResult.success(userService.listUsers(dto));
     }
 
@@ -26,13 +27,13 @@ public class UserController {
     }
 
     @PostMapping
-    public GlobalResult<Void> addUser(@RequestBody UserDTO dto) {
+    public GlobalResult<Void> addUser(@Valid @RequestBody UserDTO dto) {
         userService.addUser(dto);
         return GlobalResult.success();
     }
 
     @PutMapping("/{id}")
-    public GlobalResult<Void> updateUser(@PathVariable Long id, @RequestBody UserDTO dto) {
+    public GlobalResult<Void> updateUser(@PathVariable Long id, @Valid @RequestBody UserDTO dto) {
         dto.setId(id);
         userService.updateUser(dto);
         return GlobalResult.success();
