@@ -1,0 +1,32 @@
+export default [
+  {
+    path: '/realestate',
+    component: () => import('@/views/layout/Layout.vue'),
+    children: [
+      {
+        path: 'cert/apply',
+        name: 'CertApply',
+        component: () => import('@/views/realestate/cert/apply/index.vue'),
+        meta: { title: '资质申请' }
+      },
+      {
+        path: 'cert/record',
+        name: 'CertRecord',
+        component: () => import('@/views/realestate/cert/record.vue'),
+        meta: { title: '资质记录查询' }
+      },
+      {
+        path: 'proj/apply',
+        name: 'ProjApply',
+        component: () => import('@/views/realestate/proj/apply/index.vue'),
+        meta: { title: '建设方案申请' }
+      },
+      {
+        path: 'proj/publicity',
+        name: 'ProjPublicity',
+        component: () => import('@/views/realestate/proj/publicity/index.vue'),
+        meta: { title: '建设方案公示' }
+      }
+    ]
+  }
+]
