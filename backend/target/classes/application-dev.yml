@@ -1,0 +1,17 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:6432/realestate?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai
+    username: postgres
+    password: ZGCATT
+
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      password: ''
+      database: 0
+
+jwt:
+  secret: dev-secret-key-change-in-production
+  access-token-validity: 7200
+  refresh-token-validity: 604800

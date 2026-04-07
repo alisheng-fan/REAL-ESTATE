@@ -8,7 +8,7 @@ import java.time.LocalDateTime;
 
 @Data
 @EqualsAndHashCode(callSuper = true)
-@TableName("proj_apply")
+@TableName("project.proj_apply")
 public class ProjApply extends BaseEntity {
     private String applyNo;
     private String projType;

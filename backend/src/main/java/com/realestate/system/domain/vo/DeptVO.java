@@ -16,4 +16,9 @@ public class DeptVO {
     private Integer status;
     private LocalDateTime createTime;
     private List<DeptVO> children;
+    private String district;
+    private String address;
+    private String departmentCode;
+    private String orgType;
+    private String remarks;
 }

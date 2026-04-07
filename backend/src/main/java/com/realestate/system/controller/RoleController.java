@@ -49,4 +49,9 @@ public class RoleController {
         roleService.assignMenus(id, menuIds);
         return GlobalResult.success();
     }
+
+    @GetMapping("/{id}/menus")
+    public GlobalResult<List<Long>> getRoleMenus(@PathVariable Long id) {
+        return GlobalResult.success(roleService.getMenuIdsByRoleId(id));
+    }
 }

@@ -8,7 +8,7 @@ import java.time.LocalDateTime;
 
 @Data
 @EqualsAndHashCode(callSuper = true)
-@TableName("cert_apply")
+@TableName("cert.cert_apply")
 public class CertApply extends BaseEntity {
     private String applyNo;
     private String certType;

@@ -3,6 +3,7 @@ package com.realestate.cert.service.impl;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.realestate.cert.domain.dto.CertApplyDTO;
 import com.realestate.cert.domain.dto.CertApplyQueryDTO;
+import com.realestate.cert.domain.dto.CertDetailDTO;
 import com.realestate.cert.domain.vo.CertApplyVO;
 import com.realestate.cert.domain.vo.CertRecordVO;
 import com.realestate.cert.domain.entity.*;
@@ -86,6 +87,13 @@ public class CertApplyServiceImpl implements ICertApplyService {
     }
 
     @Override
+    public CertApplyVO getApplyByApplyNo(String applyNo) {
+        CertApply apply = applyMapper.selectOne(new LambdaQueryWrapper<CertApply>().eq(CertApply::getApplyNo, applyNo));
+        if (apply == null) throw new RuntimeException("申请不存在");
+        return getApplyById(apply.getId());
+    }
+
+    @Override
     @Transactional
     public Long submitApply(CertApplyDTO dto, Long userId) {
         CertApply apply = new CertApply();
@@ -150,6 +158,25 @@ public class CertApplyServiceImpl implements ICertApplyService {
     }
 
     @Override
+    public List<CertRecordVO> getAllRecords() {
+        List<CertRecord> records = recordMapper.selectList(new LambdaQueryWrapper<CertRecord>()
+                .orderByDesc(CertRecord::getOperateTime));
+        List<CertRecordVO> list = new ArrayList<>();
+        for (CertRecord r : records) {
+            CertRecordVO vo = new CertRecordVO();
+            vo.setId(r.getId());
+            vo.setApplyId(r.getApplyId());
+            vo.setAction(r.getAction());
+            vo.setActionName(ACTION_NAMES.getOrDefault(r.getAction(), r.getAction()));
+            vo.setOperatorId(r.getOperatorId());
+            vo.setOperateTime(r.getOperateTime());
+            vo.setRemark(r.getRemark());
+            list.add(vo);
+        }
+        return list;
+    }
+
+    @Override
     @Transactional
     public void uploadAttachment(Long applyId, String fileName, String filePath, Long userId) {
         CertAttachment attachment = new CertAttachment();
@@ -164,6 +191,11 @@ public class CertApplyServiceImpl implements ICertApplyService {
     @Override
     public void deleteAttachment(Long attachmentId) {
         attachmentMapper.deleteById(attachmentId);
+    }
+
+    @Override
+    public void deleteApply(Long applyId) {
+        applyMapper.deleteById(applyId);
     }
 
     private void saveDetails(Long applyId, List<CertDetailDTO> details) {

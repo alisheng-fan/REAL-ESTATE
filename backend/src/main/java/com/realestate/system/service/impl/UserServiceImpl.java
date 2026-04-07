@@ -46,18 +46,21 @@ public class UserServiceImpl implements IUserService {
         if (user == null) throw new RuntimeException("用户不存在");
         UserVO vo = new UserVO();
         vo.setId(user.getId());
+        vo.setDeptId(user.getDeptId());
         vo.setUsername(user.getUsername());
         vo.setNickname(user.getNickname());
         vo.setEmail(user.getEmail());
         vo.setPhone(user.getPhone());
         vo.setAvatar(user.getAvatar());
         vo.setStatus(user.getStatus());
+        vo.setRoleIds(getRoleIdsByUserId(userId));
         return vo;
     }
 
     @Override
     public List<UserVO> listUsers(UserDTO dto) {
         LambdaQueryWrapper<SysUser> wrapper = new LambdaQueryWrapper<>();
+        if (dto.getDeptId() != null) wrapper.eq(SysUser::getDeptId, dto.getDeptId());
         if (dto.getUsername() != null) wrapper.like(SysUser::getUsername, dto.getUsername());
         if (dto.getStatus() != null) wrapper.eq(SysUser::getStatus, dto.getStatus());
         List<SysUser> users = userMapper.selectList(wrapper);
@@ -65,8 +68,11 @@ public class UserServiceImpl implements IUserService {
         for (SysUser user : users) {
             UserVO vo = new UserVO();
             vo.setId(user.getId());
+            vo.setDeptId(user.getDeptId());
             vo.setUsername(user.getUsername());
             vo.setNickname(user.getNickname());
+            vo.setEmail(user.getEmail());
+            vo.setPhone(user.getPhone());
             vo.setStatus(user.getStatus());
             list.add(vo);
         }
@@ -77,6 +83,7 @@ public class UserServiceImpl implements IUserService {
     @Transactional
     public void addUser(UserDTO dto) {
         SysUser user = new SysUser();
+        user.setDeptId(dto.getDeptId());
         user.setUsername(dto.getUsername());
         user.setPassword(passwordEncoder.encode("123456"));
         // TODO: Replace hardcoded default password with secure password generation mechanism
@@ -91,6 +98,7 @@ public class UserServiceImpl implements IUserService {
     public void updateUser(UserDTO dto) {
         SysUser user = userMapper.selectById(dto.getId());
         if (user == null) throw new RuntimeException("用户不存在");
+        user.setDeptId(dto.getDeptId());
         user.setNickname(dto.getNickname());
         user.setEmail(dto.getEmail());
         user.setPhone(dto.getPhone());
@@ -122,5 +130,12 @@ public class UserServiceImpl implements IUserService {
             ur.setRoleId(roleId);
             userRoleMapper.insert(ur);
         }
+    }
+
+    @Override
+    public List<Long> getRoleIdsByUserId(Long userId) {
+        List<SysUserRole> userRoles = userRoleMapper.selectList(
+            new LambdaQueryWrapper<SysUserRole>().eq(SysUserRole::getUserId, userId));
+        return userRoles.stream().map(SysUserRole::getRoleId).toList();
     }
 }

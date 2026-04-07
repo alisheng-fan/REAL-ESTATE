@@ -29,6 +29,12 @@ export default [
         meta: { title: '建设方案申请' }
       },
       {
+        path: 'proj/apply/detail',
+        name: 'ProjApplyDetail',
+        component: () => import('@/views/realestate/proj/apply/detail.vue'),
+        meta: { title: '建设方案申报详情' }
+      },
+      {
         path: 'proj/publicity',
         name: 'ProjPublicity',
         component: () => import('@/views/realestate/proj/publicity/index.vue'),

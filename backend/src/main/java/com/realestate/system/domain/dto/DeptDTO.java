@@ -12,4 +12,9 @@ public class DeptDTO {
     private String email;
     private Integer sort;
     private Integer status;
+    private String district;
+    private String address;
+    private String departmentCode;
+    private String orgType;
+    private String remarks;
 }

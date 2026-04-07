@@ -1,6 +1,5 @@
 package com.realestate.system.domain.dto;
 
-import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import lombok.Data;
 
@@ -14,7 +13,6 @@ public class UserDTO {
 
     private String nickname;
 
-    @Email(message = "Email must be valid")
     private String email;
 
     private String phone;

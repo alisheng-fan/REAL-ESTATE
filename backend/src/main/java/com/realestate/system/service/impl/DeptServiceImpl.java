@@ -67,6 +67,11 @@ public class DeptServiceImpl implements IDeptService {
         vo.setSort(dept.getSort());
         vo.setStatus(dept.getStatus());
         vo.setCreateTime(dept.getCreateTime());
+        vo.setDistrict(dept.getDistrict());
+        vo.setAddress(dept.getAddress());
+        vo.setDepartmentCode(dept.getDepartmentCode());
+        vo.setOrgType(dept.getOrgType());
+        vo.setRemarks(dept.getRemarks());
         return vo;
     }
 
@@ -87,6 +92,11 @@ public class DeptServiceImpl implements IDeptService {
         dept.setEmail(dto.getEmail());
         dept.setSort(dto.getSort() != null ? dto.getSort() : 0);
         dept.setStatus(dto.getStatus() != null ? dto.getStatus() : 1);
+        dept.setDistrict(dto.getDistrict());
+        dept.setAddress(dto.getAddress());
+        dept.setDepartmentCode(dto.getDepartmentCode());
+        dept.setOrgType(dto.getOrgType());
+        dept.setRemarks(dto.getRemarks());
         deptMapper.insert(dept);
     }
 
@@ -100,6 +110,11 @@ public class DeptServiceImpl implements IDeptService {
         dept.setEmail(dto.getEmail());
         dept.setSort(dto.getSort());
         dept.setStatus(dto.getStatus());
+        dept.setDistrict(dto.getDistrict());
+        dept.setAddress(dto.getAddress());
+        dept.setDepartmentCode(dto.getDepartmentCode());
+        dept.setOrgType(dto.getOrgType());
+        dept.setRemarks(dto.getRemarks());
         deptMapper.updateById(dept);
     }
 

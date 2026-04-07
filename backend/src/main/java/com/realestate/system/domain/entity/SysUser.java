@@ -8,7 +8,7 @@ import java.time.LocalDateTime;
 
 @Data
 @EqualsAndHashCode(callSuper = true)
-@TableName("sys_user")
+@TableName("system.sys_user")
 public class SysUser extends BaseEntity {
     private Long deptId;
     private String username;

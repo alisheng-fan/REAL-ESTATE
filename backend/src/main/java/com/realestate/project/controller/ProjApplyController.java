@@ -71,4 +71,10 @@ public class ProjApplyController {
             return GlobalResult.error("上传失败: " + e.getMessage());
         }
     }
+
+    @DeleteMapping("/{id}")
+    public GlobalResult<Void> deleteApply(@PathVariable Long id) {
+        projApplyService.deleteApply(id);
+        return GlobalResult.success();
+    }
 }

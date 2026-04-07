@@ -1,0 +1,1 @@
+import{r as t}from"./request-C1OjlNtQ.js";const u={list:()=>t.get("/system/menu/list"),getById:e=>t.get(`/system/menu/${e}`),add:e=>t.post("/system/menu",e),update:(e,s)=>t.put(`/system/menu/${e}`,s),delete:e=>t.delete(`/system/menu/${e}`)};export{u as m};

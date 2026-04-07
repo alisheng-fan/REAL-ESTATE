@@ -14,4 +14,5 @@ public interface IUserService {
     void deleteUser(Long id);
     void resetPassword(Long id);
     void assignRoles(Long userId, List<Long> roleIds);
+    List<Long> getRoleIdsByUserId(Long userId);
 }

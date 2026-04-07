@@ -15,10 +15,3 @@ public class CertApplyDTO {
     private List<CertDetailDTO> details;
     private List<Long> attachmentIds;
 }
-
-@Data
-class CertDetailDTO {
-    private String itemKey;
-    private String itemValue;
-    private String itemType;
-}

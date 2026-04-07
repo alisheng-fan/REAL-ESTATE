@@ -7,7 +7,7 @@ import lombok.EqualsAndHashCode;
 
 @Data
 @EqualsAndHashCode(callSuper = true)
-@TableName("sys_menu")
+@TableName("system.sys_menu")
 public class SysMenu extends BaseEntity {
     private Long parentId;
     private String name;

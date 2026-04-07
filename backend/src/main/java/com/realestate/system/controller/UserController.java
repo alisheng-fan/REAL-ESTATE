@@ -56,4 +56,9 @@ public class UserController {
         userService.assignRoles(id, roleIds);
         return GlobalResult.success();
     }
+
+    @GetMapping("/{id}/roles")
+    public GlobalResult<List<Long>> getUserRoles(@PathVariable Long id) {
+        return GlobalResult.success(userService.getRoleIdsByUserId(id));
+    }
 }

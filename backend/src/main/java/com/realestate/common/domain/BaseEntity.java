@@ -6,7 +6,7 @@ import java.time.LocalDateTime;
 
 @Data
 public abstract class BaseEntity {
-    @TableId(type = IdType.ASSIGN_ID)
+    @TableId(type = IdType.AUTO)
     private Long id;
 
     @TableField(fill = FieldFill.INSERT)

@@ -11,4 +11,5 @@ public interface IRoleService {
     void updateRole(RoleDTO dto);
     void deleteRole(Long id);
     void assignMenus(Long roleId, List<Long> menuIds);
+    List<Long> getMenuIdsByRoleId(Long roleId);
 }

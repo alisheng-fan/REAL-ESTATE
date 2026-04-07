@@ -51,9 +51,20 @@ public class CertApplyController {
         return GlobalResult.success();
     }
 
+    @GetMapping("/records/by-apply-no")
+    public GlobalResult<List<CertRecordVO>> getRecordsByApplyNo(@RequestParam String applyNo) {
+        CertApplyVO apply = certApplyService.getApplyByApplyNo(applyNo);
+        return GlobalResult.success(certApplyService.getApplyRecords(apply.getId()));
+    }
+
     @GetMapping("/{id}/records")
     public GlobalResult<List<CertRecordVO>> getApplyRecords(@PathVariable Long id) {
         return GlobalResult.success(certApplyService.getApplyRecords(id));
+    }
+
+    @GetMapping("/records/all")
+    public GlobalResult<List<CertRecordVO>> getAllRecords() {
+        return GlobalResult.success(certApplyService.getAllRecords());
     }
 
     @PostMapping("/attachment/upload")
@@ -75,6 +86,12 @@ public class CertApplyController {
     @DeleteMapping("/attachment/{id}")
     public GlobalResult<Void> deleteAttachment(@PathVariable Long id) {
         certApplyService.deleteAttachment(id);
+        return GlobalResult.success();
+    }
+
+    @DeleteMapping("/{id}")
+    public GlobalResult<Void> deleteApply(@PathVariable Long id) {
+        certApplyService.deleteApply(id);
         return GlobalResult.success();
     }
 }

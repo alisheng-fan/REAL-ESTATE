@@ -7,7 +7,7 @@ import lombok.Data;
 import java.time.LocalDateTime;
 
 @Data
-@TableName("proj_record")
+@TableName("project.proj_record")
 public class ProjRecord {
     @TableId(type = IdType.ASSIGN_ID)
     private Long id;

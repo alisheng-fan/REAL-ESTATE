@@ -8,7 +8,7 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 @Data
-@TableName("proj_publicity")
+@TableName("project.proj_publicity")
 public class ProjPublicity {
     @TableId(type = IdType.ASSIGN_ID)
     private Long id;

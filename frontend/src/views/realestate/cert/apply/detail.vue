@@ -41,7 +41,7 @@
           />
         </el-tabs>
         <div class="tab-content">
-          <component :is="currentTab.component" />
+          <component :is="currentTab.component" v-if="currentTab" />
         </div>
       </el-main>
     </el-container>
@@ -49,8 +49,7 @@
 </template>
 
 <script setup>
-import { ref, computed } from 'vue'
-import { useRouter } from 'vue-router'
+import { ref, computed, inject, getCurrentInstance } from 'vue'
 
 import BusinessInfo from './tabs/BusinessInfo.vue'
 import ProjectBase from './tabs/ProjectBase.vue'
@@ -61,8 +60,10 @@ import Phase from './tabs/Phase.vue'
 import Upload from './tabs/Upload.vue'
 import Generate from './tabs/Generate.vue'
 import Submit from './tabs/Submit.vue'
+import CertApply from './index.vue'
 
-const router = useRouter()
+const openTab = inject('openTab', null)
+const instance = getCurrentInstance()
 const activeMenu = ref('business')
 const activeTabName = ref('business')
 
@@ -123,7 +124,11 @@ const removeTab = (name) => {
 }
 
 const handleBack = () => {
-  router.push('/realestate/cert/apply')
+  if (openTab) {
+    openTab('cert-apply', '资质申请', CertApply)
+  } else {
+    window.close()
+  }
 }
 </script>
 

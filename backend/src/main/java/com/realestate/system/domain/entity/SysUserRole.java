@@ -6,7 +6,7 @@ import com.baomidou.mybatisplus.annotation.TableName;
 import lombok.Data;
 
 @Data
-@TableName("sys_user_role")
+@TableName("system.sys_user_role")
 public class SysUserRole {
     @TableId(type = IdType.ASSIGN_ID)
     private Long id;

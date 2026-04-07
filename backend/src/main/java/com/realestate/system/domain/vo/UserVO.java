@@ -2,6 +2,7 @@ package com.realestate.system.domain.vo;
 
 import lombok.Data;
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Data
 public class UserVO {
@@ -16,4 +17,5 @@ public class UserVO {
     private Integer status;
     private LocalDateTime loginDate;
     private String loginIp;
+    private List<Long> roleIds;
 }

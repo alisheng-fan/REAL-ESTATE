@@ -7,7 +7,7 @@ import lombok.EqualsAndHashCode;
 
 @Data
 @EqualsAndHashCode(callSuper = true)
-@TableName("sys_dept")
+@TableName("system.sys_dept")
 public class SysDept extends BaseEntity {
     private Long parentId;
     private String name;
@@ -16,4 +16,9 @@ public class SysDept extends BaseEntity {
     private String email;
     private Integer sort;
     private Integer status;
+    private String district;
+    private String address;
+    private String departmentCode;
+    private String orgType;
+    private String remarks;
 }

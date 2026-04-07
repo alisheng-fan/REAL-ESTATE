@@ -141,6 +141,11 @@ public class ProjApplyServiceImpl implements IProjApplyService {
         attachmentMapper.insert(attachment);
     }
 
+    @Override
+    public void deleteApply(Long applyId) {
+        applyMapper.deleteById(applyId);
+    }
+
     private void saveRecord(Long applyId, String action, Long userId, String remark) {
         ProjRecord record = new ProjRecord();
         record.setApplyId(applyId);

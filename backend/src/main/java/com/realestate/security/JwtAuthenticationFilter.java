@@ -24,9 +24,19 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
     private final IJwtService jwtService;
 
     @Override
+    protected boolean shouldNotFilter(HttpServletRequest request) {
+        String path = request.getServletPath();
+        boolean skip = path.equals("/system/login");
+        log.info("shouldNotFilter: path={}, skip={}", path, skip);
+        return skip;
+    }
+
+    @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain)
             throws ServletException, IOException {
+        String path = request.getRequestURI();
         String token = extractToken(request);
+        log.info("JwtAuthenticationFilter processing path: {}, token present: {}", path, StringUtils.hasText(token));
         if (StringUtils.hasText(token) && jwtService.validateToken(token)) {
             Long userId = jwtService.getUserIdFromToken(token);
             String username = jwtService.getUsernameFromToken(token);
@@ -34,6 +44,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                     new UsernamePasswordAuthenticationToken(userId, null, Collections.singletonList(new SimpleGrantedAuthority("ROLE_USER")));
             // TODO: Load roles from sys_user_role table and set proper authorities for role-based access control
             SecurityContextHolder.getContext().setAuthentication(authentication);
+            log.info("JWT authentication set for userId: {}, username: {}", userId, username);
         }
         filterChain.doFilter(request, response);
     }

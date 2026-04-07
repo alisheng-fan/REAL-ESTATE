@@ -86,11 +86,8 @@
 
 <script setup>
 import { ref, reactive, computed, onMounted } from 'vue'
-import { useRouter } from 'vue-router'
 import { certApplyApi } from '@/api/cert/apply'
 import { ElMessage, ElMessageBox } from 'element-plus'
-
-const router = useRouter()
 
 const loading = ref(false)
 const query = ref({ certType: '', companyName: '' })
@@ -162,7 +159,10 @@ const getStatusType = (status) => {
 }
 
 const handleAdd = () => {
-  router.push('/realestate/cert/apply/detail')
+  const token = localStorage.getItem('token')
+  const newWindow = window.open('', '_blank')
+  newWindow.localStorage.setItem('token', token || '')
+  newWindow.location.href = 'http://localhost:3000/cert-apply-detail'
 }
 
 const handleEdit = (row) => {

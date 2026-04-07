@@ -5,6 +5,7 @@ export const projApplyApi = {
   getById: (id) => request.get(`/proj/apply/${id}`),
   submit: (data) => request.post('/proj/apply', data),
   update: (id, data) => request.put(`/proj/apply/${id}`, data),
+  delete: (id) => request.delete(`/proj/apply/${id}`),
   submitAction: (id, data) => request.put(`/proj/apply/${id}/submit`, data),
   getRecords: (id) => request.get(`/proj/apply/${id}/records`),
   uploadAttachment: (applyId, file) => {

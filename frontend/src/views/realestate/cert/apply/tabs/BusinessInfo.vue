@@ -1,7 +1,6 @@
 <template>
   <div class="tab-content">
     <h3>业务信息</h3>
-    <!-- 后续填充内容 -->
   </div>
 </template>
 

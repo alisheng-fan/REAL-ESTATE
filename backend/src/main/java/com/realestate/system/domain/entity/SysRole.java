@@ -7,7 +7,7 @@ import lombok.EqualsAndHashCode;
 
 @Data
 @EqualsAndHashCode(callSuper = true)
-@TableName("sys_role")
+@TableName("system.sys_role")
 public class SysRole extends BaseEntity {
     private String name;
     private String code;

@@ -14,4 +14,5 @@ public interface IProjApplyService {
     void submitApplyAction(Long id, String action, Long userId);
     List<ProjRecordVO> getApplyRecords(Long applyId);
     void uploadAttachment(Long applyId, String fileName, String filePath, Long userId);
+    void deleteApply(Long applyId);
 }

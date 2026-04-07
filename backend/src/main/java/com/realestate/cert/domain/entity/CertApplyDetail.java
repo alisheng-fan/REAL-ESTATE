@@ -7,7 +7,7 @@ import lombok.Data;
 import java.time.LocalDateTime;
 
 @Data
-@TableName("cert_apply_detail")
+@TableName("cert.cert_apply_detail")
 public class CertApplyDetail {
     @TableId(type = IdType.ASSIGN_ID)
     private Long id;

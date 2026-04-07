@@ -95,4 +95,15 @@ public class RoleServiceImpl implements IRoleService {
             }
         }
     }
+
+    @Override
+    public List<Long> getMenuIdsByRoleId(Long roleId) {
+        List<SysRoleMenu> roleMenus = roleMenuMapper.selectList(
+                new LambdaQueryWrapper<SysRoleMenu>().eq(SysRoleMenu::getRoleId, roleId));
+        List<Long> menuIds = new ArrayList<>();
+        for (SysRoleMenu rm : roleMenus) {
+            menuIds.add(rm.getMenuId());
+        }
+        return menuIds;
+    }
 }

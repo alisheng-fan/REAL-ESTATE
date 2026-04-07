@@ -1,0 +1,1 @@
+ALTER TABLE project.proj_apply ADD COLUMN IF NOT EXISTS create_time timestamp DEFAULT CURRENT_TIMESTAMP;
